@@ -17,7 +17,7 @@ Key Concepts Demonstrated:
 * Cookies for login and access control
 * Basic security considerations (e.g. SQL injection awareness)
  
-🗂️ Project Structure
+Project Structure
 ```
 /incl
     dbconn.php        # Database connection file
@@ -86,7 +86,7 @@ if ($_COOKIE['logged'] && $_COOKIE['level'] <= 3)
 
 ---
 
-## 🚀 How to Run
+## How to Run
 
 1. Place project in your `htdocs` folder (MAMP/XAMPP).
 2. Import the database into MySQL.
@@ -100,7 +100,7 @@ if ($_COOKIE['logged'] && $_COOKIE['level'] <= 3)
 
 ---
 
-## 📚 Learning Purpose
+## Learning Purpose
 
 This project was developed as part of coursework to understand:
 
