@@ -1,115 +1,90 @@
-PHP Remedies Web Application
-This project is a simple PHP web application that demonstrates:
+# PHP Remedies — Product Order & Admin System
 
-* A product ordering system (customer side)
-* An admin system with login and access control
-* Database integration for retrieving and inserting data
-
-The application shows how user input is processed, stored, and displayed using server-side scripting.
-
-Key Concepts Demonstrated:
-* PHP server-side scripting
-* Form handling using `$_POST`
-* Database connectivity using MySQL
-* SQL queries (`SELECT`, `INSERT`)
-* Dynamic HTML generation using PHP
-* Arrays and loops (`foreach`)
-* Cookies for login and access control
-* Basic security considerations (e.g. SQL injection awareness)
- 
-Project Structure
-```
-/incl
-    dbconn.php        # Database connection file
-
-/css
-    web.css           # Styling
-
-/index.php            # Product listing and order form
-/getOrder.php         # Processes order and displays summary
-
-/admin/
-    index.html        # Login page
-    login.php         # Login processing
-    addProd.php       # Add product form (restricted access)
-    insertProd.php    # Inserts new product into DB
-```
-
-How the Application Works
-
-## Customer Order Flow
-
-1. Products are loaded from the database and displayed.
-2. User selects quantities using dropdown menus.
-3. Form is submitted using `POST`.
-4. PHP processes the data:
-
-   * Filters out items with quantity = 0
-   * Stores valid items in an array
-   * Builds a dynamic SQL query
-5. Database returns product details.
-6. PHP calculates total cost and displays a receipt.
-
-## Admin Flow
-
-1. User logs in via login form.
-2. PHP checks credentials against database.
-3. If valid:
-
-   * Cookies are set (`logged`, `level`)
-4. Access is granted based on user level.
-5. Admin can add new products.
-6. Product data is inserted into the database.
+A full-stack web application built with PHP and MySQL that demonstrates a complete product ordering system with an admin portal. Built as part of a PHP and database module to understand how server-side scripting, databases, and access control work together.
 
 ---
 
-##  Access Control
+## What it does
 
-Access to admin pages is restricted using cookies:
+**Customer side:**
+- Browse products loaded dynamically from a MySQL database
+- Select quantities and submit an order
+- Receive a generated receipt with itemised costs and total
 
-* `logged` → indicates if user is logged in
-* `level` → determines permission level
+**Admin side:**
+- Secure login with cookie-based session management
+- Role-based access control (permission levels)
+- Add new products directly to the database
 
-Example:
+---
 
-```php
-if ($_COOKIE['logged'] && $_COOKIE['level'] <= 3)
+## Tech stack
+
+| Tool | Purpose |
+|---|---|
+| PHP | Server-side scripting and business logic |
+| MySQL | Relational database for products, orders, and users |
+| HTML5 / CSS3 | Frontend structure and styling |
+| MAMP / XAMPP | Local development environment |
+
+---
+
+## Project structure
+
+```
+/
+├── index.php           # Product listing and order form (customer view)
+├── getOrder.php        # Processes order and displays receipt
+├── dbconn.php          # Database connection
+├── web.css             # Styling
+├── remedies.sql        # Database schema and seed data
+└── admin/
+    ├── index.html      # Admin login page
+    ├── login.php       # Login processing and cookie setup
+    ├── addProd.php     # Add product form (restricted)
+    └── insertProd.php  # Inserts new product into database
 ```
 
 ---
 
-## Requirements
+## How to run locally
 
-* PHP (via MAMP/XAMPP)
-* MySQL database
-* Web browser
-
----
-
-## How to Run
-
-1. Place project in your `htdocs` folder (MAMP/XAMPP).
-2. Import the database into MySQL.
-3. Update `dbconn.php` with your database credentials.
-4. Start Apache and MySQL.
-5. Open in browser:
-
-   ```
-   http://localhost/your-folder-name/
-   ```
+1. Install [MAMP](https://www.mamp.info/) or [XAMPP](https://www.apachefriends.org/)
+2. Clone this repo into your `htdocs` folder
+```bash
+git clone https://github.com/Njabulo-Kubheka/Login-Products-Project-build-.git
+```
+3. Import `remedies.sql` into MySQL via phpMyAdmin
+4. Update `dbconn.php` with your local database credentials
+5. Start Apache and MySQL in MAMP/XAMPP
+6. Open `http://localhost/Login-Products-Project-build-/` in your browser
 
 ---
 
-## Learning Purpose
+## Key concepts demonstrated
 
-This project was developed as part of coursework to understand:
+- PHP `$_POST` form handling and input processing
+- MySQL database connectivity and querying (`SELECT`, `INSERT`)
+- Dynamic HTML generation from database results using PHP loops
+- Cookie-based authentication and session management
+- Role-based access control using permission levels
+- SQL injection awareness and basic security considerations
+- Full separation of customer-facing and admin-facing functionality
 
-* How PHP interacts with databases
-* How to process user input
-* How to build dynamic web applications
+---
+
+## Skills demonstrated
+
+- Full-stack PHP + MySQL web development
+- Relational database design and SQL query writing
+- Server-side form processing and data validation
+- Access control and authentication logic
+- Building dynamic, database-driven web pages
 
 ---
 
 ## Author
 
-Student project for PHP & MySQL module.
+**Njabulo Kubheka**
+BCom Information Systems — University of the Western Cape
+[LinkedIn](https://www.linkedin.com/in/njabulo-kubheka) | [GitHub](https://github.com/Njabulo-Kubheka)
